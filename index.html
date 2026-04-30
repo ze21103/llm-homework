@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿里云百炼 LLM 对话助手</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> 阿里云百炼 LLM 对话助手</h1>
+            <p class="subtitle">基于 Qwen3.6-Plus 模型的智能对话工具</p>
+        </header>
+
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> 使用说明</h2>
+            <ul>
+                <li><strong>获取 API Key：</strong>请先在阿里云百炼平台申请 API Key</li>
+                <li><strong>输入 API Key：</strong>在下方输入框中填入您的 API Key，点击"保存"按钮</li>
+                <li><strong>自动保存：</strong>API Key 会安全地保存在您的浏览器中，下次打开无需重新输入</li>
+                <li><strong>开始对话：</strong>在输入框中输入您的问题，点击发送按钮或按 Enter 键提交</li>
+                <li><strong>多轮对话：</strong>系统会自动保存对话历史，支持上下文理解</li>
+                <li><strong>清空对话：</strong>点击清空按钮可重置所有对话历史</li>
+            </ul>
+        </div>
+
+        <div class="api-key-section">
+            <label for="apiKey"><i class="fas fa-key"></i> API Key</label>
+            <input type="password" id="apiKey" placeholder="请输入阿里云百炼 API Key">
+            <button id="saveKey" class="btn btn-secondary">
+                <i class="fas fa-save"></i> 保存
+            </button>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <i class="fas fa-robot"></i>
+                    <p>您好！我是基于 Qwen3.6-Plus 的智能助手。请先输入您的 API Key，然后开始对话。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <textarea 
+                id="userInput" 
+                placeholder="请输入您的问题..." 
+                rows="3"
+                disabled
+            ></textarea>
+            <div class="button-group">
+                <button id="sendBtn" class="btn btn-primary" disabled>
+                    <i class="fas fa-paper-plane"></i> 发送
+                </button>
+                <button id="clearBtn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> 清空对话
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
